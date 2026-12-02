@@ -48,3 +48,12 @@ parts:
       - usr/bin/AutoPosterAI
       - usr/lib
       - -usr/share/applications
+      # Graphics stack comes from the gnome-42-2204 runtime; bundling it causes Mesa mismatches.
+      - -usr/lib/*/libEGL*
+      - -usr/lib/*/libGL*
+      - -usr/lib/*/libgbm*
+      - -usr/lib/*/libglapi*
+      - -usr/lib/*/libdrm*
+      - -usr/lib/*/dri
+      - -usr/lib/*/libwayland*
+      - -usr/lib/*/libvulkan*
