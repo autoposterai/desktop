@@ -20,7 +20,7 @@
   </description>
   <launchable type="desktop-id">ai.autoposter.AutoPosterAI.desktop</launchable>
   <url type="homepage">https://autoposter.ai</url>
-  <url type="help">https://autoposter.ai/support</url>
+  <url type="help">https://autoposter.ai/contact</url>
   <url type="bugtracker">https://github.com/autoposterai/desktop/issues</url>
   <url type="vcs-browser">https://github.com/autoposterai/desktop</url>
   <screenshots>

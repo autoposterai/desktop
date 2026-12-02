@@ -34,4 +34,4 @@ brew install --cask autoposterai/tap/autoposter-ai
 
 ## Support
 
-https://autoposter.ai/support · Auto Poster LLC
+https://autoposter.ai/contact · Auto Poster LLC

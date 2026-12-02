@@ -7,7 +7,7 @@ jobs:
   flatpak:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-48
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
       - uses: actions/checkout@v4
@@ -20,3 +20,9 @@ jobs:
           flatpak install -y flathub org.flatpak.Builder
           flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest packaging/flatpak/ai.autoposter.AutoPosterAI.yml || true
           flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream packaging/flatpak/ai.autoposter.AutoPosterAI.metainfo.xml || true
+      - name: Check shared libraries resolve in runtime
+        run: |
+          flatpak install -y --user autoposterai.flatpak || flatpak install -y autoposterai.flatpak
+          out=$(flatpak run --command=ldd ai.autoposter.AutoPosterAI /app/bin/AutoPosterAI)
+          echo "$out" | grep -E "webkit|not found" || true
+          ! echo "$out" | grep -q "not found"
