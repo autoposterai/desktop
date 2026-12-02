@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>autoposter-ai</id>
+    <version>1.0.1</version>
+    <title>Auto Poster AI</title>
+    <authors>Auto Poster LLC</authors>
+    <owners>autoposterai</owners>
+    <projectUrl>https://autoposter.ai</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/autoposterai/desktop/main/logo.png</iconUrl>
+    <copyright>Auto Poster LLC</copyright>
+    <licenseUrl>https://autoposter.ai/terms</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/autoposterai/desktop/tree/main/packaging/chocolatey</packageSourceUrl>
+    <docsUrl>https://autoposter.ai</docsUrl>
+    <bugTrackerUrl>https://autoposter.ai/contact</bugTrackerUrl>
+    <tags>social-media scheduler instagram tiktok youtube linkedin ai marketing</tags>
+    <summary>Schedule and auto-publish posts to every social network from one app.</summary>
+    <description><![CDATA[Auto Poster AI is a social media scheduler for creators, small businesses and agencies. Write a post once and publish it to Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, Pinterest, Bluesky, Google Business Profile and more.
+
+## Features
+- Plan posts on a drag-and-drop calendar and auto-publish at the best times
+- Reply to comments and DMs from every account in one inbox
+- AI captions, hashtags, images, and long video to Shorts with subtitles
+- Cross-account analytics
+- Team workspaces with approvals
+
+Requires an Auto Poster AI account (7-day free trial).
+]]></description>
+    <releaseNotes>https://github.com/autoposterai/desktop/releases/tag/v1.0.1</releaseNotes>
+    <dependencies>
+      <dependency id="webview2-runtime" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

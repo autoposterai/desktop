@@ -1,0 +1,33 @@
+name: Chocolatey
+
+# Packs packaging/chocolatey and pushes it when CHOCOLATEY_API_KEY is set.
+on:
+  workflow_dispatch:
+  push:
+    paths: [packaging/chocolatey/**]
+
+jobs:
+  pack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack
+        working-directory: packaging/chocolatey
+        run: choco pack
+      - name: Test install
+        working-directory: packaging/chocolatey
+        run: |
+          choco install autoposter-ai --source "'.;https://community.chocolatey.org/api/v2/'" -y --no-progress
+          if (-not (Get-ChildItem "$env:ProgramFiles\Auto Poster AI" -Filter *.exe -ErrorAction SilentlyContinue)) { throw "App not installed" }
+          choco uninstall autoposter-ai -y
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: packaging/chocolatey/*.nupkg
+      - name: Push
+        working-directory: packaging/chocolatey
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if (-not $env:CHOCOLATEY_API_KEY) { Write-Host "No CHOCOLATEY_API_KEY secret; skipping push"; exit 0 }
+          choco push (Get-ChildItem *.nupkg).Name --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY

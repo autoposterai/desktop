@@ -1,0 +1,9 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+This package is published by the software vendor, Auto Poster LLC.
+The installer is downloaded from the official GitHub release:
+https://github.com/autoposterai/desktop/releases/tag/v1.0.1
+
+Checksums for every release asset are listed in SHA256SUMS.txt on that release.
