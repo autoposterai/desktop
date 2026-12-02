@@ -19,7 +19,7 @@ jobs:
           sudo snap install gnome-42-2204
           sudo snap install --dangerous ${{ steps.build.outputs.snap }}
           ls /snap/autoposter-ai/current/usr/lib/x86_64-linux-gnu | grep -E "webkit|soup|javascriptcore"
-          (timeout 25 xvfb-run -a snap run autoposter-ai > run.log 2>&1; echo "exit $?" >> run.log) || true
+          (LIBGL_ALWAYS_SOFTWARE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 timeout 25 xvfb-run -a snap run autoposter-ai > run.log 2>&1; echo "exit $?" >> run.log) || true
           cat run.log
           grep -qiE "error while loading shared libraries|panicked|Segmentation" run.log && exit 1
           grep -q "exit 124" run.log
