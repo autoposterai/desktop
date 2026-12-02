@@ -1,0 +1,40 @@
+id: ai.autoposter.AutoPosterAI
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: AutoPosterAI
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --share=network
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-download
+modules:
+  - name: autoposterai
+    buildsystem: simple
+    sources:
+      - type: file
+        dest-filename: autoposterai.deb
+        url: https://github.com/autoposterai/desktop/releases/download/v1.0.0/AutoPosterAI_1.0.0_amd64.deb
+        sha256: 71d9bb138bdde2da1d3766bb8b0587ab48e9224bab4815730f2e69601e9f41a9
+        only-arches: [x86_64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/autoposterai/desktop/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name | test("_amd64.deb$")) | .browser_download_url
+      - type: file
+        path: ai.autoposter.AutoPosterAI.desktop
+      - type: file
+        path: ai.autoposter.AutoPosterAI.metainfo.xml
+    build-commands:
+      - ar -x autoposterai.deb
+      - tar -xf data.tar.gz
+      - install -Dm755 usr/bin/AutoPosterAI /app/bin/AutoPosterAI
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/AutoPosterAI.png /app/share/icons/hicolor/128x128/apps/ai.autoposter.AutoPosterAI.png
+      - install -Dm644 usr/share/icons/hicolor/256x256@2/apps/AutoPosterAI.png /app/share/icons/hicolor/256x256/apps/ai.autoposter.AutoPosterAI.png
+      - install -Dm644 ai.autoposter.AutoPosterAI.desktop /app/share/applications/ai.autoposter.AutoPosterAI.desktop
+      - install -Dm644 ai.autoposter.AutoPosterAI.metainfo.xml /app/share/metainfo/ai.autoposter.AutoPosterAI.metainfo.xml
