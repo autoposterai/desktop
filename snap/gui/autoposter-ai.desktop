@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Auto Poster AI
+Comment=Schedule and publish social media posts with AI
+Exec=autoposter-ai %u
+Icon=${SNAP}/meta/gui/autoposter-ai.png
+Categories=Office;Network;
+MimeType=x-scheme-handler/autoposter;
+Terminal=false
+StartupWMClass=AutoPosterAI

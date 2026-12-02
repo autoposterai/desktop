@@ -1,0 +1,50 @@
+name: autoposter-ai
+base: core22
+version: '1.0.1'
+title: Auto Poster AI
+summary: Schedule and publish social media posts with AI
+description: |
+  Auto Poster AI is a social media scheduler for creators, small businesses
+  and agencies. Write a post once and publish it to Instagram, TikTok,
+  YouTube, LinkedIn, X, Facebook, Threads, Pinterest, Bluesky, Google
+  Business Profile and more.
+
+  - Plan posts on a drag-and-drop calendar and auto-publish at the best times
+  - Reply to comments and DMs from every account in one inbox
+  - AI captions, hashtags, images, and long video to Shorts with subtitles
+  - Cross-account analytics and team workspaces with approvals
+
+  Requires an Auto Poster AI account (free 7-day trial).
+website: https://autoposter.ai
+contact: https://autoposter.ai/contact
+source-code: https://github.com/autoposterai/desktop
+license: Proprietary
+icon: snap/gui/autoposter-ai.png
+grade: stable
+confinement: strict
+architectures:
+  - build-on: amd64
+
+layout:
+  /usr/lib/$CRAFT_ARCH_TRIPLET/webkit2gtk-4.1:
+    bind: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET/webkit2gtk-4.1
+
+apps:
+  autoposter-ai:
+    command: usr/bin/AutoPosterAI
+    desktop: snap/gui/autoposter-ai.desktop
+    extensions: [gnome]
+    plugs: [network, network-status, home, opengl, audio-playback, removable-media]
+
+parts:
+  app:
+    plugin: dump
+    source: https://github.com/autoposterai/desktop/releases/download/v1.0.1/AutoPosterAI_1.0.1_amd64.deb
+    source-type: deb
+    source-checksum: sha256/c645d4cad97311395e9b72c9b66ae7404d7f2e586eb42131956714e6f07896c6
+    stage-packages:
+      - libwebkit2gtk-4.1-0
+    prime:
+      - usr/bin/AutoPosterAI
+      - usr/lib
+      - -usr/share/applications

@@ -1,0 +1,23 @@
+name: Snap
+
+# Test build only; the Snap Store builds and publishes from snapcraft.io's GitHub integration.
+on:
+  workflow_dispatch:
+  push:
+    paths: [snap/**]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: snapcore/action-build@v1
+        id: build
+      - name: Install and check libraries
+        run: |
+          sudo snap install --dangerous ${{ steps.build.outputs.snap }}
+          ldd /snap/autoposter-ai/current/usr/bin/AutoPosterAI | grep "not found" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snap
+          path: ${{ steps.build.outputs.snap }}
