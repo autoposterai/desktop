@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.autoposter.AutoPosterAI</id>
+  <name>Auto Poster AI</name>
+  <summary>Schedule and publish social media posts with AI</summary>
+  <developer id="ai.autoposter">
+    <name>Auto Poster LLC</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <description>
+    <p>Auto Poster AI lets you write once and publish to Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, Pinterest, Bluesky and more.</p>
+    <ul>
+      <li>Plan posts on a calendar and schedule them for the best time</li>
+      <li>Reply to comments and messages from one inbox</li>
+      <li>Create captions, images and Shorts with AI</li>
+      <li>Track results with analytics across every account</li>
+    </ul>
+    <p>An Auto Poster AI account is required. Free trial available.</p>
+  </description>
+  <launchable type="desktop-id">ai.autoposter.AutoPosterAI.desktop</launchable>
+  <url type="homepage">https://autoposter.ai</url>
+  <url type="help">https://autoposter.ai/support</url>
+  <url type="bugtracker">https://github.com/autoposterai/desktop/issues</url>
+  <url type="vcs-browser">https://github.com/autoposterai/desktop</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/autoposterai/desktop/main/screenshots/01.png</image>
+      <caption>Write once, publish everywhere</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/autoposterai/desktop/main/screenshots/02.png</image>
+      <caption>Plan on a calendar</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/autoposterai/desktop/main/screenshots/03.png</image>
+      <caption>One inbox for comments and messages</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Office</category>
+    <category>Network</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffffff</color>
+    <color type="primary" scheme_preference="dark">#111111</color>
+  </branding>
+  <releases>
+    <release version="1.0.0" date="2026-12-02">
+      <description><p>First desktop release.</p></description>
+    </release>
+  </releases>
+</component>
