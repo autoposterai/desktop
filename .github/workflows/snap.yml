@@ -1,6 +1,6 @@
 name: Snap
 
-# Test build only; the Snap Store builds and publishes from snapcraft.io's GitHub integration.
+# Builds, launch-tests, and publishes to the Snap Store when SNAPCRAFT_STORE_CREDENTIALS is set.
 on:
   workflow_dispatch:
   push:
@@ -27,3 +27,11 @@ jobs:
         with:
           name: snap
           path: ${{ steps.build.outputs.snap }}
+      - name: Publish to Snap Store
+        if: env.SNAPCRAFT_STORE_CREDENTIALS != ''
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        uses: snapcore/action-publish@v1
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable
