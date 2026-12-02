@@ -47,6 +47,7 @@
     <color type="primary" scheme_preference="dark">#111111</color>
   </branding>
   <releases>
+    <release version="1.0.1" date="2026-12-02"><description><p>New app icon.</p></description></release>
     <release version="1.0.0" date="2026-12-02">
       <description><p>First desktop release.</p></description>
     </release>
