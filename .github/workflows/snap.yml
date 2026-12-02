@@ -13,10 +13,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: snapcore/action-build@v1
         id: build
-      - name: Install and check libraries
+      - name: Install and launch
         run: |
+          sudo apt-get install -y xvfb
+          sudo snap install gnome-42-2204
           sudo snap install --dangerous ${{ steps.build.outputs.snap }}
-          ldd /snap/autoposter-ai/current/usr/bin/AutoPosterAI | grep "not found" || true
+          ls /snap/autoposter-ai/current/usr/lib/x86_64-linux-gnu | grep -E "webkit|soup|javascriptcore"
+          (timeout 25 xvfb-run -a snap run autoposter-ai > run.log 2>&1; echo "exit $?" >> run.log) || true
+          cat run.log
+          grep -qiE "error while loading shared libraries|panicked|Segmentation" run.log && exit 1
+          grep -q "exit 124" run.log
       - uses: actions/upload-artifact@v4
         with:
           name: snap
