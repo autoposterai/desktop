@@ -23,6 +23,7 @@ jobs:
         with:
           bundle: autoposterai.flatpak
           manifest-path: ai.autoposter.AutoPosterAI.yml
+          cache: false
       - name: Flathub lint
         run: |
           flatpak install -y flathub org.flatpak.Builder
